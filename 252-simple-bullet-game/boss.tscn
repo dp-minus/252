@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://clen586p2v64n"]
+
+[ext_resource type="Script" uid="uid://52nce8ya1bjh" path="res://boss.gd" id="1_6xxrv"]
+[ext_resource type="PackedScene" uid="uid://ca80n0h8opxx8" path="res://bullet.tscn" id="2_lnbgr"]
+[ext_resource type="Texture2D" uid="uid://cj6xwgno4hb0s" path="res://boss.png" id="2_skx2t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lnbgr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_skx2t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mihky"]
+radius = 49.0408
+
+[node name="Boss" type="CharacterBody2D" unique_id=1859650425 node_paths=PackedStringArray("muzzle")]
+scale = Vector2(0.7, 0.7)
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("1_6xxrv")
+bullet_scene = ExtResource("2_lnbgr")
+muzzle = NodePath("Marker2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1290657677]
+sprite_frames = SubResource("SpriteFrames_lnbgr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038166740]
+shape = SubResource("CircleShape2D_mihky")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=536347954]
+position = Vector2(0, 58)

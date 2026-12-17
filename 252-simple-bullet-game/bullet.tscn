@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ca80n0h8opxx8"]
+
+[ext_resource type="Script" uid="uid://dvve53f12kxru" path="res://bullet.gd" id="1_t4vbm"]
+[ext_resource type="Texture2D" uid="uid://ccgu4lx6rcb2m" path="res://boss_bullet.png" id="2_2b2rl"]
+[ext_resource type="Texture2D" uid="uid://dhig4x14qfx3s" path="res://player_bullet.png" id="3_b7duk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t2bd8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2b2rl")
+}],
+"loop": 1,
+"name": &"boss",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_b7duk")
+}],
+"loop": 1,
+"name": &"player",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h0pa3"]
+size = Vector2(35, 31)
+
+[node name="Bullet" type="Area2D" unique_id=1611287811]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_t4vbm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=787286237]
+sprite_frames = SubResource("SpriteFrames_t2bd8")
+animation = &"player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=39646760]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_h0pa3")

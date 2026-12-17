@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dq2sq8qugggq0"]
+
+[ext_resource type="Script" uid="uid://bv2wh2o5q4f33" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cglep0ibv6d34" path="res://game.gd" id="1_7mycd"]
+[ext_resource type="Texture2D" uid="uid://ddv7rqinf6j0j" path="res://player.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ca80n0h8opxx8" path="res://bullet.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://clen586p2v64n" path="res://boss.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://dqdvelit01oqw" path="res://telemetry.gd" id="6_272bh"]
+[ext_resource type="Script" uid="uid://cha2pbbt8i6ou" path="res://agent.gd" id="7_272bh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ig7tw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ig7tw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(118, 49)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(1681.4285, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(15, 718)
+
+[node name="Game" type="Node2D" unique_id=2087238428]
+script = ExtResource("1_7mycd")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1330556552 node_paths=PackedStringArray("muzzle")]
+position = Vector2(556, 554)
+scale = Vector2(0.7, 0.7)
+collision_mask = 17
+script = ExtResource("1_0xm2m")
+bullet_scene = ExtResource("2_h2yge")
+muzzle = NodePath("Marker2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1930563818]
+sprite_frames = SubResource("SpriteFrames_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=539713327]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="Marker2D" type="Marker2D" parent="Player" unique_id=802629027]
+position = Vector2(0, -66)
+gizmo_extents = 14.4
+
+[node name="Boss" parent="." unique_id=1859650425 instance=ExtResource("4_1bvp3")]
+position = Vector2(567, 71)
+
+[node name="GameBoundary" type="StaticBody2D" parent="." unique_id=81303421]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="GameBoundary" unique_id=632989928]
+position = Vector2(570, -5.9999924)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Bottom" type="CollisionShape2D" parent="GameBoundary" unique_id=184586399]
+position = Vector2(572, 657.99994)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Left" type="CollisionShape2D" parent="GameBoundary" unique_id=1003289110]
+position = Vector2(-2.5, 311)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="Right" type="CollisionShape2D" parent="GameBoundary" unique_id=1094877634]
+position = Vector2(1161, 330)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="Telemetry" type="Node2D" parent="." unique_id=874451030]
+script = ExtResource("6_272bh")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=470645366]
+position = Vector2(556, 554)
+
+[node name="BossSpawn" type="Marker2D" parent="." unique_id=1309576088]
+position = Vector2(567, 71)
+
+[node name="Agent" type="Node2D" parent="." unique_id=1849216205]
+script = ExtResource("7_272bh")
